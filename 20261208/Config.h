@@ -6,7 +6,6 @@ namespace Config
 {
 	//カードの設定
 	constexpr int ACE_RANK = 1;
-
 	constexpr int JACK_RANK = 11;
 	constexpr int QUEEN_RANK = 12;
 	constexpr int KING_RANK = 13;
@@ -41,4 +40,8 @@ namespace Config
 	//プレイヤーの入力
 	constexpr int CHOICE_HIT = 1;
 	constexpr int CHOICE_STAND = 0;
+
+	//チップの設定
+	constexpr int BEGIN_TIP = 20;
+	constexpr int MIN_TIP = 0;
 }

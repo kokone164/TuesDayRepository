@@ -1,5 +1,6 @@
 #include "Game_Card.h"
 #include"Config.h"
+#include"Card.h"
 
 #include<iostream>
 #include<limits>
@@ -40,7 +41,7 @@ void Game_Card::PlayerTurn()
 		{
 			std::cin.clear();
 			std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-			std::cout << "無効な入力です。" << std::endl;
+			std::cout << "\n無効な入力です。\n";
 			continue;
 		}
 
@@ -50,7 +51,7 @@ void Game_Card::PlayerTurn()
 
 			if (card == nullptr)
 			{
-				std::cout << "山札が空です。" << std::endl;
+				std::cout << "山札が空です。\n";
 				return;
 			}
 			player.AddCard(std::move(card));
@@ -70,7 +71,7 @@ void Game_Card::PlayerTurn()
 
 void Game_Card::DealerTurn()
 {
-	std::cout << "ディーラーのターンです。" << std::endl;
+	std::cout << "ディーラーのターンです。\n";
 
 	while (dealer.ShouldDrawCard())
 	{
@@ -78,11 +79,11 @@ void Game_Card::DealerTurn()
 
 		if (card == nullptr)
 		{
-			std::cout << "山札が空です。" << std::endl;
+			std::cout << "山札が空です。\n";
 			return;
 		}
 		dealer.AddCard(std::move(card));
-		std::cout << "ディーラーがカードを引きました。" << std::endl;
+		std::cout << "ディーラーがカードを引きました。\n";
 		dealer.DisplayCards();
 	}
 }
@@ -94,26 +95,27 @@ void Game_Card::Judge()
 
 	player.DisplayCards();
 	dealer.DisplayCards();
+	std::cout << "\n";
 
 	if (playerTotal > Config::BLACKJACK_POINT)
 	{
-		std::cout << "プレイヤーがバーストしました。ディーラーの勝利です。" << std::endl;
+		std::cout << "プレイヤーがバーストしました。ディーラーの勝利です。\n";
 	}
 	else if (dealerTotal > Config::BLACKJACK_POINT)
 	{
-		std::cout << "ディーラーがバーストしました。プレイヤーの勝利です。" << std::endl;
+		std::cout << "ディーラーがバーストしました。プレイヤーの勝利です。\n";
 	}
 	else if (playerTotal > dealerTotal)
 	{
-		std::cout << "プレイヤーの勝利です。" << std::endl;
+		std::cout << "プレイヤーの勝利です。\n";
 	}
 	else if (playerTotal < dealerTotal)
 	{
-		std::cout << "ディーラーの勝利です。" << std::endl;
+		std::cout << "ディーラーの勝利です。\n";
 	}
 	else
 	{
-		std::cout << "引き分けです。" << std::endl;
+		std::cout << "引き分けです。\n";
 	}
 }
 

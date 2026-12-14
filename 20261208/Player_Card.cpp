@@ -4,6 +4,9 @@
 
 #include<iostream>
 #include<utility>
+
+Player_Card::~Player_Card() = default;
+
 void Player_Card::AddCard(std::unique_ptr<Card>card)
 {
 	if (card == nullptr)

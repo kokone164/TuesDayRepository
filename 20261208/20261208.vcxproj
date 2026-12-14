@@ -145,6 +145,7 @@
     <ClCompile Include="Game_Card.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Player_Card.cpp" />
+    <ClCompile Include="TipManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Card.h" />
@@ -153,6 +154,7 @@
     <ClInclude Include="Deck.h" />
     <ClInclude Include="Game_Card.h" />
     <ClInclude Include="Player_Card.h" />
+    <ClInclude Include="TipManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
